@@ -1,0 +1,55 @@
+{
+ "updated": "2026-12-10",
+ "items": [
+  {
+   "id": "custom-scoreboard",
+   "type": "mod",
+   "title": "Custom Scoreboard",
+   "author": "luciencard",
+   "updated": "2026-12-10",
+   "summary": "Ton propre scoreboard sur l'écran : nom, statistiques, couleurs, taille et position, réglables depuis Options.",
+   "description": "Ajoute un scoreboard personnel à l'écran.\n\n- Bouton Options > Scoreboard... pour l'activer ou le désactiver\n- Donne-lui le nom que tu veux\n- 17 lignes au choix : vie, faim, armure, niveau XP, XP total, morts, kills, joueurs tués, blocs minés, distance, sauts, temps de jeu, coordonnées, biome, jour, FPS, ping\n- Couleurs (16 couleurs ou #HEX), opacité, ombre, barre d'accent, titre arc-en-ciel\n- Taille de 50 à 250 %, 6 positions, décalage, espacement\n- Aperçu en direct\n\nMod côté client uniquement : marche en solo et sur tous les serveurs.",
+   "icon": "https://tinylauncher.web.app/tinymods/img/custom-scoreboard/icon.png",
+   "gallery": [
+    "https://tinylauncher.web.app/tinymods/img/custom-scoreboard/01-hud-ingame.jpg",
+    "https://tinylauncher.web.app/tinymods/img/custom-scoreboard/02-options-button.jpg",
+    "https://tinylauncher.web.app/tinymods/img/custom-scoreboard/03-settings-general.jpg",
+    "https://tinylauncher.web.app/tinymods/img/custom-scoreboard/04-settings-lines.jpg"
+   ],
+   "links": {
+    "Code source": "https://github.com/luciencard/custom-scoreboard",
+    "Signaler un bug": "https://github.com/luciencard/custom-scoreboard/issues",
+    "Wiki": "https://github.com/luciencard/custom-scoreboard/wiki"
+   },
+   "files": [
+    {
+     "version": "1.0.0",
+     "filename": "custom-scoreboard-1.0.0+fabric-26.4.jar",
+     "url": "https://tinylauncher.web.app/tinymods/files/custom-scoreboard/custom-scoreboard-1.0.0+fabric-26.4.jar",
+     "game_versions": [
+      "26.4"
+     ],
+     "loaders": [
+      "fabric",
+      "quilt"
+     ],
+     "size": 37832,
+     "sha1": "ec073b0ba68e81de93a34b9eb985c59b2b5aa4c6"
+    },
+    {
+     "version": "1.0.0",
+     "filename": "custom-scoreboard-1.0.0+neoforge-26.4.jar",
+     "url": "https://tinylauncher.web.app/tinymods/files/custom-scoreboard/custom-scoreboard-1.0.0+neoforge-26.4.jar",
+     "game_versions": [
+      "26.4"
+     ],
+     "loaders": [
+      "neoforge"
+     ],
+     "size": 37709,
+     "sha1": "9624d170e6829d56a97443ee43afd0a6abfca144"
+    }
+   ]
+  }
+ ]
+}

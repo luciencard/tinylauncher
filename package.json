@@ -1,0 +1,88 @@
+{
+  "name": "tinylauncher",
+  "productName": "TinyLauncher",
+  "version": "1.0.0",
+  "description": "A small, friendly Minecraft launcher with TinyMods built in.",
+  "author": {
+    "name": "luciencard",
+    "email": "326175220+luciencard@users.noreply.github.com"
+  },
+  "license": "MIT",
+  "main": "src/main.js",
+  "repository": "https://github.com/luciencard/tinylauncher",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder",
+    "publish-mod": "node tools/publish-mod.js"
+  },
+  "dependencies": {
+    "adm-zip": "^0.6.1",
+    "electron-updater": "^6.8.11",
+    "msmc": "^5.0.5"
+  },
+  "devDependencies": {
+    "electron": "^45.7.0",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "app.tinylauncher",
+    "productName": "TinyLauncher",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "src/**/*",
+      "package.json"
+    ],
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "luciencard",
+        "repo": "tinylauncher"
+      }
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "build/icon.png",
+      "artifactName": "TinyLauncher-Setup.${ext}"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false
+    },
+    "mac": {
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "x64",
+            "arm64"
+          ]
+        },
+        {
+          "target": "zip",
+          "arch": [
+            "x64",
+            "arm64"
+          ]
+        }
+      ],
+      "icon": "build/icon.png",
+      "category": "public.app-category.games",
+      "artifactName": "TinyLauncher-${arch}.${ext}",
+      "identity": null
+    },
+    "linux": {
+      "target": "AppImage",
+      "icon": "build/icon.png",
+      "category": "Game",
+      "artifactName": "TinyLauncher.${ext}"
+    }
+  },
+  "allowScripts": {
+    "electron@45.7.0": true,
+    "electron-winstaller@5.4.0": true
+  },
+  "homepage": "https://tinylauncher.web.app"
+}

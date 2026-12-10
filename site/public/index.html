@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TinyLauncher - launcher Minecraft avec Forge, NeoForge, Fabric et Quilt</title>
+<meta name="description" content="TinyLauncher : un launcher Minecraft simple. Toutes les versions de 1.0 à 26.4, Forge, NeoForge, Fabric, Quilt et TinyMods intégrés. Windows, macOS et Linux.">
+<link rel="icon" href="img/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root { --bg:#111418; --panel:#181c21; --line:#2b323b; --ink:#eef1f4; --muted:#8f9aa6; --green:#4caf50; --green-d:#2e7d32; --blue:#3d8bfd; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.55 "Inter",system-ui,sans-serif; -webkit-font-smoothing:antialiased; }
+a { color:inherit; }
+.wrap { max-width:1140px; margin:0 auto; padding:0 24px; }
+nav { position:sticky; top:0; z-index:10; background:rgba(12,14,17,.9); backdrop-filter:blur(8px); border-bottom:1px solid #000; }
+nav .wrap { display:flex; align-items:center; height:60px; gap:28px; }
+.logo { display:flex; align-items:center; gap:10px; font-weight:800; text-decoration:none; font-size:17px; }
+.logo img { width:28px; image-rendering:pixelated; }
+nav .links { display:flex; gap:22px; margin-left:auto; font-size:14.5px; }
+nav .links a { color:var(--muted); text-decoration:none; font-weight:500; }
+nav .links a:hover { color:var(--ink); }
+.hero { position:relative; padding:70px 0 0; overflow:hidden; }
+.hero::before { content:""; position:absolute; inset:0; background:url(img/bg.jpg) center/cover; image-rendering:pixelated; opacity:.55; }
+.hero::after { content:""; position:absolute; inset:0; background:linear-gradient(180deg,rgba(17,20,24,.2),var(--bg) 92%); }
+.hero .wrap { position:relative; z-index:1; text-align:center; }
+h1 { font-size:56px; line-height:1.05; letter-spacing:-.025em; margin:0 auto 16px; max-width:820px; font-weight:800; }
+.lead { font-size:19px; color:#cfd6dd; max-width:640px; margin:0 auto 30px; }
+.dl { display:inline-flex; align-items:center; gap:12px; background:var(--green); color:#fff; text-decoration:none; font-weight:800; font-size:18px; padding:16px 30px; border-radius:8px; box-shadow:inset 0 -4px 0 var(--green-d), 0 10px 30px rgba(76,175,80,.3); }
+.dl:hover { background:#57bb5b; }
+.dl svg { width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; }
+.dl small { font-weight:500; opacity:.85; font-size:13px; display:block; }
+.other { margin-top:14px; font-size:14px; color:var(--muted); }
+.other a { color:#c9d1d9; margin:0 6px; }
+.shot { margin:54px auto 0; max-width:1040px; border:1px solid var(--line); border-radius:10px; overflow:hidden; box-shadow:0 40px 90px -30px #000; }
+.shot img { display:block; width:100%; }
+section { padding:90px 0 0; }
+h2 { font-size:34px; letter-spacing:-.02em; margin:0 0 10px; font-weight:800; }
+.sub { color:var(--muted); margin:0 0 34px; max-width:620px; }
+.grid { display:grid; grid-template-columns:repeat(2,1fr); gap:16px; }
+.card { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:24px; }
+.card h3 { margin:0 0 6px; font-size:18px; }
+.card p { margin:0; color:#b8c2cc; font-size:15px; }
+.tags { display:flex; flex-wrap:wrap; gap:6px; margin-top:14px; }
+.tag { font-size:11.5px; font-weight:700; text-transform:uppercase; letter-spacing:.05em; padding:4px 8px; border-radius:4px; }
+.vanilla{background:#2f6f3a;color:#d9f5d9}.forge{background:#3c4a66;color:#dbe5ff}.neoforge{background:#6a4b1f;color:#ffe8c2}.fabric{background:#5d5340;color:#f3ead6}.quilt{background:#5b3a6b;color:#f1dcff}
+.split { display:grid; grid-template-columns:1fr 1.25fr; gap:40px; align-items:center; }
+.split img { width:100%; border-radius:10px; border:1px solid var(--line); }
+.cats { display:flex; flex-wrap:wrap; gap:8px; margin:18px 0 24px; }
+.cats span { border:1px solid var(--line); border-radius:6px; padding:6px 11px; font-size:14px; font-weight:600; color:#c9d1d9; }
+.mods { display:flex; flex-direction:column; gap:10px; }
+.mod { display:flex; gap:14px; align-items:center; background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:12px; }
+.mod img { width:52px; height:52px; border-radius:6px; image-rendering:pixelated; }
+.mod b { display:block; }
+.mod span { color:var(--muted); font-size:14px; }
+.faq details { border-bottom:1px solid var(--line); padding:16px 0; }
+.faq summary { cursor:pointer; font-weight:600; font-size:17px; }
+.faq p { color:#b8c2cc; margin:10px 0 0; }
+footer { margin-top:100px; border-top:1px solid var(--line); padding:30px 0 40px; color:var(--muted); font-size:13.5px; }
+footer .wrap { display:flex; justify-content:space-between; gap:20px; flex-wrap:wrap; }
+@media (max-width:820px){ h1{font-size:38px} .grid,.split{grid-template-columns:1fr} nav .links{display:none} }
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="logo" href="#"><img src="img/icon.png" alt="">TinyLauncher</a>
+  <div class="links"><a href="#versions">Versions</a><a href="#tinymods">TinyMods</a><a href="#faq">Questions</a><a href="https://github.com/luciencard/tinylauncher">GitHub</a></div>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <h1>Toutes les versions de Minecraft, avec les mods, en un clic.</h1>
+  <p class="lead">TinyLauncher installe Minecraft de la 1.0 à la 26.4, avec Forge, NeoForge, Fabric ou Quilt. Choisis ta version, clique sur Jouer.</p>
+  <a class="dl" id="dl" href="https://github.com/luciencard/tinylauncher/releases/latest/download/TinyLauncher-Setup.exe">
+    <svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
+    <span><span id="dlText">Télécharger pour Windows</span><small id="dlSub">Version gratuite, mises à jour automatiques</small></span>
+  </a>
+  <p class="other">Aussi pour :
+    <a href="https://github.com/luciencard/tinylauncher/releases/latest/download/TinyLauncher-Setup.exe">Windows</a>·
+    <a href="https://github.com/luciencard/tinylauncher/releases/latest/download/TinyLauncher-arm64.dmg">macOS (Apple Silicon)</a>·
+    <a href="https://github.com/luciencard/tinylauncher/releases/latest/download/TinyLauncher-x64.dmg">macOS (Intel)</a>·
+    <a href="https://github.com/luciencard/tinylauncher/releases/latest/download/TinyLauncher.AppImage">Linux</a>
+  </p>
+  <div class="shot"><img src="img/launcher-home.jpg" alt="Écran d'accueil de TinyLauncher"></div>
+</div></header>
+
+<main class="wrap">
+  <section id="versions">
+    <h2>Le launcher, sans prise de tête</h2>
+    <p class="sub">Tout ce qu'il faut pour jouer et rien de plus. Java est téléchargé tout seul pour chaque version.</p>
+    <div class="grid">
+      <div class="card"><h3>De 1.0 à 26.4</h3><p>Toutes les versions officielles de Mojang, plus les snapshots si tu veux tester les nouveautés.</p></div>
+      <div class="card"><h3>Tous les mod loaders</h3><p>Forge, NeoForge, Fabric et Quilt apparaissent directement dans la liste des versions.</p>
+        <div class="tags"><span class="tag vanilla">Release</span><span class="tag forge">Forge</span><span class="tag neoforge">NeoForge</span><span class="tag fabric">Fabric</span><span class="tag quilt">Quilt</span></div></div>
+      <div class="card"><h3>Un dossier par version</h3><p>Tes mods Forge ne se mélangent pas avec tes mods Fabric. Chaque version a ses propres mods, packs et mondes.</p></div>
+      <div class="card"><h3>Mises à jour automatiques</h3><p>Quand une nouvelle version de TinyLauncher sort, elle se télécharge toute seule. Pas besoin de réinstaller.</p></div>
+    </div>
+    <div class="shot" style="margin-top:28px"><img src="img/launcher-versions.jpg" alt="Liste des versions"></div>
+  </section>
+
+  <section id="tinymods">
+    <div class="split">
+      <div>
+        <h2>TinyMods</h2>
+        <p class="sub" style="margin-bottom:0">Une petite bibliothèque intégrée au launcher. Chaque contenu est choisi et publié à la main, et s'installe en un clic dans la bonne version.</p>
+        <div class="cats"><span>Mods</span><span>Resource Packs</span><span>Data Packs</span><span>Shaders</span><span>Modpacks</span><span>Plugins</span></div>
+        <div class="mods" id="mods"></div>
+      </div>
+      <img src="img/launcher-mods.jpg" alt="TinyMods dans le launcher">
+    </div>
+  </section>
+
+  <section id="faq" class="faq">
+    <h2>Questions</h2>
+    <details><summary>Faut-il un compte Minecraft ?</summary><p>Oui. Pour jouer, tu connectes le compte Microsoft qui possède Minecraft: Java Edition. TinyLauncher vérifie que le compte a bien le jeu, comme le launcher officiel.</p></details>
+    <details><summary>Et le compte TinyLauncher ?</summary><p>Tu peux te connecter avec un email, avec Microsoft, ou entrer sans compte. Le compte sert à garder tes réglages.</p></details>
+    <details><summary>Est-ce que c'est gratuit ?</summary><p>Oui, TinyLauncher est gratuit et son code est ouvert.</p></details>
+    <details><summary>Windows dit que l'application n'est pas reconnue</summary><p>Le launcher n'est pas encore signé numériquement. Clique sur « Informations complémentaires » puis « Exécuter quand même ». Sur macOS : clic droit sur l'app, puis « Ouvrir ».</p></details>
+    <details><summary>Où sont mes mondes et mes mods ?</summary><p>Dans le dossier .tinylauncher (bouton dossier à côté de la liste des versions). Chaque version a son propre dossier.</p></details>
+  </section>
+</main>
+
+<footer><div class="wrap">
+  <span>TinyLauncher. Non affilié à Mojang ni Microsoft. Minecraft est une marque de Mojang AB.</span>
+  <span><a href="https://github.com/luciencard/tinylauncher">Code source</a> · <a href="https://github.com/luciencard/tinylauncher/issues">Signaler un problème</a></span>
+</div></footer>
+
+<script>
+const R = "https://github.com/luciencard/tinylauncher/releases/latest/download/";
+const ua = navigator.userAgent, dl = document.getElementById("dl"), t = document.getElementById("dlText");
+if (/Mac/.test(ua)) { dl.href = R + "TinyLauncher-arm64.dmg"; t.textContent = "Télécharger pour macOS"; }
+else if (/Linux/.test(ua) && !/Android/.test(ua)) { dl.href = R + "TinyLauncher.AppImage"; t.textContent = "Télécharger pour Linux"; }
+fetch("tinymods/catalog.json").then((r) => r.json()).then((c) => {
+  const e = (s) => String(s).replace(/[&<>"]/g, (x) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[x]));
+  document.getElementById("mods").innerHTML = c.items.slice(0, 4).map((i) => `<div class="mod"><img src="${e(i.icon)}" alt=""><div><b>${e(i.title)}</b><span>${e(i.summary)}</span></div></div>`).join("");
+}).catch(() => {});
+</script>
+</body>
+</html>

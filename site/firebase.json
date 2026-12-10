@@ -1,0 +1,11 @@
+{
+  "hosting": {
+    "site": "tinylauncher",
+    "public": "public",
+    "ignore": ["firebase.json", "**/.*"],
+    "headers": [
+      { "source": "/tinymods/catalog.json", "headers": [{ "key": "Cache-Control", "value": "no-cache" }, { "key": "Access-Control-Allow-Origin", "value": "*" }] },
+      { "source": "/tinymods/**", "headers": [{ "key": "Access-Control-Allow-Origin", "value": "*" }] }
+    ]
+  }
+}

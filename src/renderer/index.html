@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <title>TinyLauncher</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' https: data:; script-src 'self' https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https: data:; connect-src 'self' https:; frame-src https:">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg"></div>
+
+  <!-- top bar -->
+  <header class="top">
+    <div class="logo"><img src="img/icon.png" alt=""><span>TinyLauncher</span></div>
+    <nav class="tabs hidden" id="tabs">
+      <button data-page="home" class="on">Accueil</button>
+      <button data-page="mods">TinyMods</button>
+      <button data-page="settings">Réglages</button>
+    </nav>
+  </header>
+
+  <!-- ===== login ===== -->
+  <section id="login" class="login hidden">
+    <div class="panel login-panel">
+      <h1>Connexion</h1>
+      <p class="muted">Ton compte TinyLauncher garde tes réglages et tes mods.</p>
+      <form id="emailForm" class="stack">
+        <label>Email<input id="email" type="email" autocomplete="email" required></label>
+        <label>Mot de passe<input id="password" type="password" autocomplete="current-password" minlength="6" required></label>
+        <div class="row">
+          <button class="btn green grow" type="submit" data-mode="login">Se connecter</button>
+          <button class="btn grow" type="submit" data-mode="signup">Créer un compte</button>
+        </div>
+        <a href="#" id="forgot" class="link">Mot de passe oublié ?</a>
+      </form>
+      <div class="sep"><span>ou</span></div>
+      <div class="stack">
+        <button class="btn ms" id="msLogin"><svg viewBox="0 0 23 23" class="ms-logo"><path fill="#f25022" d="M1 1h10v10H1z"/><path fill="#7fba00" d="M12 1h10v10H12z"/><path fill="#00a4ef" d="M1 12h10v10H1z"/><path fill="#ffb900" d="M12 12h10v10H12z"/></svg>Continuer avec Microsoft</button>
+        <button class="btn" id="anonLogin">Continuer sans compte</button>
+      </div>
+      <p id="loginError" class="error"></p>
+    </div>
+  </section>
+
+  <!-- ===== pages ===== -->
+  <main id="main" class="hidden">
+    <!-- home -->
+    <div class="page" id="page-home">
+      <div class="home">
+        <div class="home-title">
+          <span class="kind-tag" id="homeKind">Release</span>
+          <h1 id="homeVersion">Minecraft</h1>
+          <p id="homeSub">Choisis une version en bas puis clique sur Jouer.</p>
+        </div>
+        <aside class="news panel">
+          <div class="news-head"><h3>Nouveautés TinyMods</h3><button class="link" data-go="mods">Tout voir</button></div>
+          <div id="news" class="news-list"><p class="muted small">Chargement…</p></div>
+        </aside>
+      </div>
+    </div>
+
+    <!-- tinymods -->
+    <div class="page hidden" id="page-mods">
+      <div class="mods panel">
+        <div class="cats" id="cats">
+          <button data-cat="mod" class="on"><svg viewBox="0 0 24 24"><path d="M21 8 12 3 3 8v8l9 5 9-5zM3 8l9 5 9-5M12 13v8"/></svg>Mods</button>
+          <button data-cat="resourcepack"><svg viewBox="0 0 24 24"><path d="M14.5 4.5l5 5M4 20l3.5-1L18.5 8 16 5.5 5 16.5zM3 21c2 0 3-1 3-3"/></svg>Resource Packs</button>
+          <button data-cat="datapack"><svg viewBox="0 0 24 24"><path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5a2 2 0 0 0 2 2h1M16 3h1a2 2 0 0 1 2 2v5a2 2 0 0 0 2 2 2 2 0 0 0-2 2v5a2 2 0 0 1-2 2h-1"/></svg>Data Packs</button>
+          <button data-cat="shader"><svg viewBox="0 0 24 24"><circle cx="6" cy="15" r="4"/><circle cx="18" cy="15" r="4"/><path d="M10 15h4M2.5 13 5 6M21.5 13 19 6"/></svg>Shaders</button>
+          <button data-cat="modpack"><svg viewBox="0 0 24 24"><path d="M3 7l9-4 9 4-9 4zM3 7v10l9 4 9-4V7M7.5 5l9 4"/></svg>Modpacks</button>
+          <button data-cat="plugin"><svg viewBox="0 0 24 24"><path d="M9 2v6M15 2v6M6 8h12v4a6 6 0 0 1-12 0zM12 18v4"/></svg>Plugins</button>
+        </div>
+        <div class="mods-body">
+          <div class="mods-top">
+            <h2 id="catTitle">Mods</h2>
+            <input id="search" type="search" placeholder="Rechercher">
+          </div>
+          <div class="mod-list" id="modList"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- settings -->
+    <div class="page hidden" id="page-settings">
+      <div class="settings panel">
+        <section>
+          <h3>Comptes Minecraft</h3>
+          <p class="muted small">Pour jouer, connecte le compte Microsoft qui possède Minecraft: Java Edition.</p>
+          <div id="mcAccounts" class="accounts"></div>
+          <button class="btn ms" id="mcAdd"><svg viewBox="0 0 23 23" class="ms-logo"><path fill="#f25022" d="M1 1h10v10H1z"/><path fill="#7fba00" d="M12 1h10v10H12z"/><path fill="#00a4ef" d="M1 12h10v10H1z"/><path fill="#ffb900" d="M12 12h10v10H12z"/></svg>Ajouter un compte Microsoft</button>
+        </section>
+        <section>
+          <h3>Jeu</h3>
+          <label class="field">Mémoire allouée <span><input type="range" id="ram" min="1" max="16" step="1"><b id="ramVal"></b> Go</span></label>
+          <label class="check"><input type="checkbox" id="closeOnPlay"> Cacher le launcher pendant la partie</label>
+          <button class="btn" id="openRoot">Ouvrir le dossier du launcher</button>
+        </section>
+        <section>
+          <h3>Compte TinyLauncher</h3>
+          <p class="muted small" id="tlAccount"></p>
+          <button class="btn" id="logout">Se déconnecter</button>
+        </section>
+        <section>
+          <h3>À propos</h3>
+          <p class="muted small" id="about"></p>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- ===== bottom bar ===== -->
+  <footer class="bottom hidden" id="bottom">
+    <div class="progress hidden" id="progress"><i id="progressBar"></i><span id="progressText"></span></div>
+    <div class="account" id="accountBtn">
+      <img id="accHead" src="img/icon.png" alt="">
+      <div><b id="accName">Pas de compte</b><small id="accSub">Ajouter un compte</small></div>
+    </div>
+    <div class="version-pick" id="versionPick">
+      <button class="version-btn" id="versionBtn"><span class="kind-tag" id="vbKind">Release</span><b id="vbName">Chargement…</b><svg viewBox="0 0 24 24" class="chev"><path d="M6 15l6-6 6 6"/></svg></button>
+      <div class="version-pop hidden" id="versionPop">
+        <div class="vp-head">
+          <input id="vSearch" type="search" placeholder="Chercher une version">
+          <div class="chips" id="vChips">
+            <button data-f="all" class="on">Tout</button><button data-f="vanilla">Release</button><button data-f="forge">Forge</button><button data-f="neoforge">NeoForge</button><button data-f="fabric">Fabric</button><button data-f="quilt">Quilt</button><button data-f="snapshot">Snapshot</button>
+          </div>
+        </div>
+        <div class="vp-list" id="vList"></div>
+      </div>
+    </div>
+    <button class="icon" id="folderBtn" title="Dossier de cette version"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></button>
+    <button class="icon" id="logBtn" title="Journal du jeu"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM7 9l3 3-3 3M12 15h5"/></svg></button>
+    <button class="play" id="playBtn">JOUER</button>
+  </footer>
+
+  <div class="update hidden" id="updateBox"></div>
+  <div id="modal" class="modal hidden"><div class="panel modal-box" id="modalBox"></div></div>
+  <div id="toast" class="toast hidden"></div>
+  <div class="logs hidden" id="logs"><pre id="log"></pre></div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
