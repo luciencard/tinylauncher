@@ -39,7 +39,8 @@
       {
         "provider": "github",
         "owner": "luciencard",
-        "repo": "tinylauncher"
+        "repo": "tinylauncher",
+        "releaseType": "release"
       }
     ],
     "win": {
